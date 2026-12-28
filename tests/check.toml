@@ -1,0 +1,104 @@
+[[test]]
+name = "Clippy's problems, with paths from the workspace, and each of them once"
+open = "crates/shop/src/lib.rs:1"
+keys = " ak"
+[test.files]
+"Cargo.toml" = "[workspace]\n"
+"crates/shop/Cargo.toml" = ""
+"crates/shop/src/lib.rs" = "pub fn sum(a: i32) -> i32 { return a; }\n"
+[[test.runs]]
+command = "cargo clippy --workspace --all-targets --message-format json"
+code = 101
+out = '''
+{"reason":"compiler-artifact","manifest_path":"/p/crates/shop/Cargo.toml"}
+{"reason":"compiler-message","manifest_path":"/p/crates/shop/Cargo.toml","message":{"rendered":"warning: unneeded `return` statement\n --> crates/shop/src/lib.rs:1:29\n","children":[{"children":[],"level":"help","message":"for further information visit https://example.com","spans":[]},{"children":[],"level":"help","message":"remove `return`","spans":[]}],"code":{"code":"clippy::needless_return"},"level":"warning","message":"unneeded `return` statement","spans":[{"file_name":"crates/shop/src/lib.rs","is_primary":true,"label":null,"line_start":1,"line_end":1,"column_start":29,"column_end":37,"expansion":null,"text":[{"text":"pub fn sum(a: i32) -> i32 { return a; }"}]}]}}
+{"reason":"compiler-message","manifest_path":"/p/crates/shop/Cargo.toml","message":{"rendered":"warning: unneeded `return` statement\n --> crates/shop/src/lib.rs:1:29\n","children":[{"children":[],"level":"help","message":"for further information visit https://example.com","spans":[]},{"children":[],"level":"help","message":"remove `return`","spans":[]}],"code":{"code":"clippy::needless_return"},"level":"warning","message":"unneeded `return` statement","spans":[{"file_name":"crates/shop/src/lib.rs","is_primary":true,"label":null,"line_start":1,"line_end":1,"column_start":29,"column_end":37,"expansion":null,"text":[{"text":"pub fn sum(a: i32) -> i32 { return a; }"}]}]}}
+{"reason":"compiler-message","manifest_path":"/p/crates/app/Cargo.toml","message":{"rendered":"error[E0308]: mismatched types\n","children":[],"code":{"code":"E0308"},"level":"error","message":"mismatched types","spans":[{"file_name":"crates/app/src/main.rs","is_primary":true,"label":"expected `i32`, found `&str`","line_start":3,"line_end":3,"column_start":57,"column_end":60,"expansion":null,"text":[]}]}}
+{"reason":"build-finished","success":false}
+'''
+[test.expect]
+problems = ["crates/shop/src/lib.rs:1: unneeded `return` statement (clippy::needless_return)", "crates/app/src/main.rs:3: mismatched types: expected `i32`, found `&str` (E0308)"]
+message = "1 error and 1 warning. ]d goes there, Space o shows more"
+
+[[test]]
+name = "a problem in a macro from elsewhere is where the macro is used, and ]d goes to the byte"
+open = "src/main.rs:1"
+keys = " ak]d"
+[test.files]
+"Cargo.toml" = ""
+"src/main.rs" = "fn main() {\n    /* é */ println!(\"{}\", x);\n}\n"
+[[test.runs]]
+command = "cargo clippy --workspace --all-targets --message-format json"
+code = 101
+out = '''
+{"reason":"compiler-message","manifest_path":"/p/Cargo.toml","message":{"rendered":"error","children":[],"code":null,"level":"error","message":"no","spans":[{"file_name":"/rustc/abc/library/std/src/macros.rs","is_primary":true,"label":null,"line_start":140,"line_end":140,"column_start":2,"column_end":3,"text":[],"expansion":{"span":{"file_name":"src/main.rs","is_primary":false,"label":null,"line_start":2,"line_end":2,"column_start":13,"column_end":30,"expansion":null,"text":[{"text":"    /* é */ println!(\"{}\", x);"}]}}}]}}
+{"reason":"build-finished","success":false}
+'''
+[test.expect]
+cursor = "2:14"
+problems = ["src/main.rs:2: no"]
+
+[[test]]
+name = "without Clippy it says how to get it"
+open = "src/main.rs"
+keys = " ak"
+files = { "Cargo.toml" = "", "src/main.rs" = "fn main() {}\n" }
+[[test.runs]]
+command = "cargo clippy --workspace --all-targets --message-format json"
+code = 1
+err = "error: 'cargo-clippy' is not installed for the toolchain 'stable'.\nTo install, run `rustup component add clippy`"
+[test.expect]
+message = "Clippy is missing: rustup component add clippy"
+
+[[test]]
+name = "the setting takes cargo check"
+open = "src/main.rs"
+keys = " ak"
+config = "[plugins.venule-rust]\ncheck = \"check\"\n"
+files = { "Cargo.toml" = "", "src/main.rs" = "fn main() {}\n" }
+[[test.runs]]
+command = "cargo check --workspace --all-targets --message-format json"
+out = '{"reason":"build-finished","success":true}'
+[test.expect]
+message = "No problems"
+
+[[test]]
+name = "explains the error on this line"
+open = "src/main.rs:2"
+keys = " ak ah<Enter>"
+files = { "Cargo.toml" = "", "src/main.rs" = "fn main() {\n    x\n}\n" }
+[[test.runs]]
+command = "cargo clippy --workspace --all-targets --message-format json"
+code = 101
+out = '{"reason":"compiler-message","manifest_path":"/p/Cargo.toml","message":{"rendered":"error","children":[],"code":{"code":"E0425"},"level":"error","message":"cannot find value `x`","spans":[{"file_name":"src/main.rs","is_primary":true,"label":null,"line_start":2,"line_end":2,"column_start":5,"column_end":6,"expansion":null,"text":[]}]}}'
+[[test.runs]]
+command = "rustc --explain E0425"
+out = "An unresolved name was used."
+[test.expect]
+output = "An unresolved name was used."
+
+[[test]]
+name = "a Cargo command runs with what you add"
+open = "src/main.rs"
+keys = " acadd<Enter>serde --features 'derive rc'<Enter>"
+files = { "Cargo.toml" = "", "src/main.rs" = "fn main() {}\n" }
+[[test.runs]]
+command = "cargo --list"
+out = "Installed Commands:\n    add                  Add dependencies\n    b                    alias: build\n    publish              Upload a package\n    miri\n"
+[[test.runs]]
+command = "cargo add serde --features derive rc"
+out = "Adding serde"
+[test.expect]
+message = "cargo add serde --features 'derive rc' is done"
+output = "Adding serde"
+
+[[test]]
+name = "the list leaves out aliases and what cannot be taken back"
+open = "src/main.rs"
+keys = " ac"
+files = { "Cargo.toml" = "", "src/main.rs" = "fn main() {}\n" }
+[[test.runs]]
+command = "cargo --list"
+out = "Installed Commands:\n    add                  Add dependencies\n    b                    alias: build\n    git-checkout         REMOVED: This command has been removed\n    publish              Upload a package\n    miri\n"
+[test.expect]
+list = ["add", "miri"]

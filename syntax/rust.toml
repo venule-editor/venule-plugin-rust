@@ -1,0 +1,243 @@
+# Colours for Rust. How this file works is described in Venule's docs/plugins.md.
+
+[[context]]
+name = "code"
+numbers = "peach"
+calls = "blue"
+types = "yellow"
+marks = "sub"
+rules = [
+  { at = "//", line = true, ink = "dim", face = "italic" },
+  { at = "/*", enter = "comment", ink = "dim", face = "italic" },
+  { at = "#![", enter = "attribute", ink = "teal" },
+  { at = "#[", enter = "attribute", ink = "teal" },
+  { at = '"', enter = "text", ink = "green" },
+  { at = 'b"', alone = true, enter = "text", ink = "green" },
+  { at = 'c"', alone = true, enter = "text", ink = "green" },
+  { at = 'r###"', alone = true, enter = "raw 3", ink = "green" },
+  { at = 'r##"', alone = true, enter = "raw 2", ink = "green" },
+  { at = 'r#"', alone = true, enter = "raw 1", ink = "green" },
+  { at = 'r"', alone = true, enter = "raw", ink = "green" },
+  { at = 'br###"', alone = true, enter = "raw 3", ink = "green" },
+  { at = 'br##"', alone = true, enter = "raw 2", ink = "green" },
+  { at = 'br#"', alone = true, enter = "raw 1", ink = "green" },
+  { at = 'br"', alone = true, enter = "raw", ink = "green" },
+  { at = 'cr###"', alone = true, enter = "raw 3", ink = "green" },
+  { at = 'cr##"', alone = true, enter = "raw 2", ink = "green" },
+  { at = 'cr#"', alone = true, enter = "raw 1", ink = "green" },
+  { at = 'cr"', alone = true, enter = "raw", ink = "green" },
+  { at = "r#", alone = true, word = true, ink = "text" },
+
+  # A character has a second quote and a lifetime has none, so every character is here.
+  { at = "'\\''", ink = "pink" },
+  { at = "'\\\\'", ink = "pink" },
+  { at = "'\\", enter = "character", ink = "pink" },
+  { at = "' '", ink = "green" },
+  { at = "'!'", ink = "green" },
+  { at = "'\"'", ink = "green" },
+  { at = "'#'", ink = "green" },
+  { at = "'$'", ink = "green" },
+  { at = "'%'", ink = "green" },
+  { at = "'&'", ink = "green" },
+  { at = "'('", ink = "green" },
+  { at = "')'", ink = "green" },
+  { at = "'*'", ink = "green" },
+  { at = "'+'", ink = "green" },
+  { at = "','", ink = "green" },
+  { at = "'-'", ink = "green" },
+  { at = "'.'", ink = "green" },
+  { at = "'/'", ink = "green" },
+  { at = "'0'", ink = "green" },
+  { at = "'1'", ink = "green" },
+  { at = "'2'", ink = "green" },
+  { at = "'3'", ink = "green" },
+  { at = "'4'", ink = "green" },
+  { at = "'5'", ink = "green" },
+  { at = "'6'", ink = "green" },
+  { at = "'7'", ink = "green" },
+  { at = "'8'", ink = "green" },
+  { at = "'9'", ink = "green" },
+  { at = "':'", ink = "green" },
+  { at = "';'", ink = "green" },
+  { at = "'<'", ink = "green" },
+  { at = "'='", ink = "green" },
+  { at = "'>'", ink = "green" },
+  { at = "'?'", ink = "green" },
+  { at = "'@'", ink = "green" },
+  { at = "'A'", ink = "green" },
+  { at = "'B'", ink = "green" },
+  { at = "'C'", ink = "green" },
+  { at = "'D'", ink = "green" },
+  { at = "'E'", ink = "green" },
+  { at = "'F'", ink = "green" },
+  { at = "'G'", ink = "green" },
+  { at = "'H'", ink = "green" },
+  { at = "'I'", ink = "green" },
+  { at = "'J'", ink = "green" },
+  { at = "'K'", ink = "green" },
+  { at = "'L'", ink = "green" },
+  { at = "'M'", ink = "green" },
+  { at = "'N'", ink = "green" },
+  { at = "'O'", ink = "green" },
+  { at = "'P'", ink = "green" },
+  { at = "'Q'", ink = "green" },
+  { at = "'R'", ink = "green" },
+  { at = "'S'", ink = "green" },
+  { at = "'T'", ink = "green" },
+  { at = "'U'", ink = "green" },
+  { at = "'V'", ink = "green" },
+  { at = "'W'", ink = "green" },
+  { at = "'X'", ink = "green" },
+  { at = "'Y'", ink = "green" },
+  { at = "'Z'", ink = "green" },
+  { at = "'['", ink = "green" },
+  { at = "']'", ink = "green" },
+  { at = "'^'", ink = "green" },
+  { at = "'_'", ink = "green" },
+  { at = "'`'", ink = "green" },
+  { at = "'a'", ink = "green" },
+  { at = "'b'", ink = "green" },
+  { at = "'c'", ink = "green" },
+  { at = "'d'", ink = "green" },
+  { at = "'e'", ink = "green" },
+  { at = "'f'", ink = "green" },
+  { at = "'g'", ink = "green" },
+  { at = "'h'", ink = "green" },
+  { at = "'i'", ink = "green" },
+  { at = "'j'", ink = "green" },
+  { at = "'k'", ink = "green" },
+  { at = "'l'", ink = "green" },
+  { at = "'m'", ink = "green" },
+  { at = "'n'", ink = "green" },
+  { at = "'o'", ink = "green" },
+  { at = "'p'", ink = "green" },
+  { at = "'q'", ink = "green" },
+  { at = "'r'", ink = "green" },
+  { at = "'s'", ink = "green" },
+  { at = "'t'", ink = "green" },
+  { at = "'u'", ink = "green" },
+  { at = "'v'", ink = "green" },
+  { at = "'w'", ink = "green" },
+  { at = "'x'", ink = "green" },
+  { at = "'y'", ink = "green" },
+  { at = "'z'", ink = "green" },
+  { at = "'{'", ink = "green" },
+  { at = "'|'", ink = "green" },
+  { at = "'}'", ink = "green" },
+  { at = "'~'", ink = "green" },
+  { at = "'", word = true, ink = "red" },
+
+  # Macros with a name that everybody knows.
+  { at = "assert!", alone = true, ink = "blue" },
+  { at = "assert_eq!", alone = true, ink = "blue" },
+  { at = "assert_ne!", alone = true, ink = "blue" },
+  { at = "bail!", alone = true, ink = "blue" },
+  { at = "cfg!", alone = true, ink = "blue" },
+  { at = "column!", alone = true, ink = "blue" },
+  { at = "concat!", alone = true, ink = "blue" },
+  { at = "dbg!", alone = true, ink = "blue" },
+  { at = "debug!", alone = true, ink = "blue" },
+  { at = "debug_assert!", alone = true, ink = "blue" },
+  { at = "debug_assert_eq!", alone = true, ink = "blue" },
+  { at = "debug_assert_ne!", alone = true, ink = "blue" },
+  { at = "ensure!", alone = true, ink = "blue" },
+  { at = "env!", alone = true, ink = "blue" },
+  { at = "eprint!", alone = true, ink = "blue" },
+  { at = "eprintln!", alone = true, ink = "blue" },
+  { at = "error!", alone = true, ink = "blue" },
+  { at = "file!", alone = true, ink = "blue" },
+  { at = "format!", alone = true, ink = "blue" },
+  { at = "format_args!", alone = true, ink = "blue" },
+  { at = "include!", alone = true, ink = "blue" },
+  { at = "include_bytes!", alone = true, ink = "blue" },
+  { at = "include_str!", alone = true, ink = "blue" },
+  { at = "info!", alone = true, ink = "blue" },
+  { at = "json!", alone = true, ink = "blue" },
+  { at = "line!", alone = true, ink = "blue" },
+  { at = "macro_rules!", alone = true, ink = "blue" },
+  { at = "matches!", alone = true, ink = "blue" },
+  { at = "module_path!", alone = true, ink = "blue" },
+  { at = "option_env!", alone = true, ink = "blue" },
+  { at = "panic!", alone = true, ink = "blue" },
+  { at = "print!", alone = true, ink = "blue" },
+  { at = "println!", alone = true, ink = "blue" },
+  { at = "query!", alone = true, ink = "blue" },
+  { at = "select!", alone = true, ink = "blue" },
+  { at = "stringify!", alone = true, ink = "blue" },
+  { at = "thread_local!", alone = true, ink = "blue" },
+  { at = "todo!", alone = true, ink = "blue" },
+  { at = "trace!", alone = true, ink = "blue" },
+  { at = "unimplemented!", alone = true, ink = "blue" },
+  { at = "unreachable!", alone = true, ink = "blue" },
+  { at = "vec!", alone = true, ink = "blue" },
+  { at = "warn!", alone = true, ink = "blue" },
+  { at = "write!", alone = true, ink = "blue" },
+  { at = "writeln!", alone = true, ink = "blue" },
+  { at = "anyhow!", alone = true, ink = "blue" },
+]
+
+[context.words]
+mauve = """
+as async await break const continue crate dyn else enum extern fn for if impl in let loop match
+mod move mut pub ref return static struct super trait try type unsafe use where while yield
+"""
+red = "self"
+yellow = """
+Self bool char str u8 u16 u32 u64 u128 usize i8 i16 i32 i64 i128 isize f16 f32 f64 f128
+"""
+peach = "true false"
+
+# Comments can be inside of each other.
+[[context]]
+name = "comment"
+ink = "dim"
+face = "italic"
+end = "*/"
+rules = [{ at = "/*", enter = "comment", ink = "dim", face = "italic" }]
+
+[[context]]
+name = "attribute"
+ink = "teal"
+end = "]"
+rules = [
+  { at = "[", enter = "attribute", ink = "teal" },
+  { at = '"', enter = "text", ink = "green" },
+  { at = "//", line = true, ink = "dim", face = "italic" },
+]
+
+[[context]]
+name = "text"
+ink = "green"
+end = '"'
+escape = '\'
+rules = [
+  { at = "{}", ink = "peach" },
+  { at = "{:?}", ink = "peach" },
+  { at = "{:#?}", ink = "peach" },
+]
+
+[[context]]
+name = "character"
+ink = "pink"
+end = "'"
+line = true
+
+[[context]]
+name = "raw"
+ink = "green"
+end = '"'
+
+[[context]]
+name = "raw 1"
+ink = "green"
+end = '"#'
+
+[[context]]
+name = "raw 2"
+ink = "green"
+end = '"##'
+
+[[context]]
+name = "raw 3"
+ink = "green"
+end = '"###'

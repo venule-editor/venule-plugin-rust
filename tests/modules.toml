@@ -1,0 +1,92 @@
+[[test]]
+name = "a new module goes below the others"
+open = "src/lib.rs"
+keys = " ancart<Enter>"
+files = { "Cargo.toml" = "", "src/lib.rs" = "mod a;\npub mod b;\n\nfn x() {}\n#[cfg(test)]\nmod tests;\n" }
+[test.expect]
+file = "src/cart.rs"
+message = "src/cart.rs is new, and src/lib.rs knows it. :wa saves both"
+
+[[test]]
+name = "and the file around it declares it"
+open = "src/lib.rs"
+keys = " ancart<Enter> fp"
+files = { "Cargo.toml" = "", "src/lib.rs" = "mod a;\npub mod b;\n\nfn x() {}\n#[cfg(test)]\nmod tests;\n" }
+[test.expect]
+text = "mod a;\npub mod b;\nmod cart;\n\nfn x() {}\n#[cfg(test)]\nmod tests;\n"
+
+[[test]]
+name = "without other modules it goes below the comments and attributes at the top"
+open = "src/shop/cart.rs"
+keys = " anpub(crate) item<Enter> fp"
+files = { "Cargo.toml" = "", "src/shop/cart.rs" = "//! The cart.\n#![allow(\n    dead_code\n)]\n\nuse std::fmt;\n" }
+[test.expect]
+text = "//! The cart.\n#![allow(\n    dead_code\n)]\n\npub(crate) mod item;\n\nuse std::fmt;\n"
+
+[[test]]
+name = "its file is in the folder of the module"
+open = "src/shop/cart.rs"
+keys = " anpub item<Enter>"
+files = { "Cargo.toml" = "", "src/shop/cart.rs" = "" }
+[test.expect]
+file = "src/shop/cart/item.rs"
+
+[[test]]
+name = "an empty file"
+open = "src/main.rs"
+keys = " anitem<Enter> fp"
+files = { "Cargo.toml" = "", "src/main.rs" = "" }
+[test.expect]
+text = "mod item;\n"
+
+[[test]]
+name = "a file that is there already is declared and opened"
+open = "src/shop/mod.rs"
+keys = " anitem<Enter>"
+files = { "Cargo.toml" = "", "src/shop/mod.rs" = "fn a() {}\n", "src/shop/item.rs" = "// item\n" }
+[test.expect]
+file = "src/shop/item.rs"
+text = "// item\n"
+message = "src/shop/item.rs is there already. src/shop/mod.rs knows it now"
+
+[[test]]
+name = "a keyword is no name"
+open = "src/main.rs"
+keys = " anmatch<Enter>"
+files = { "Cargo.toml" = "", "src/main.rs" = "fn main() {}\n" }
+[test.expect]
+file = "src/main.rs"
+text = "fn main() {}\n"
+message = "“match” is no name for a module"
+
+[[test]]
+name = "to the tests"
+open = "src/lib.rs:2"
+keys = " aj"
+files = { "Cargo.toml" = "", "src/lib.rs" = "fn a() {}\nfn b() {}\n\n#[cfg(test)]\nmod tests {\n    use super::*;\n}\n" }
+[test.expect]
+cursor = "5:1"
+
+[[test]]
+name = "and back to where you were"
+open = "src/lib.rs:2"
+keys = " ajj aj"
+files = { "Cargo.toml" = "", "src/lib.rs" = "fn a() {}\nfn b() {}\n\n#[cfg(test)]\nmod tests {\n    use super::*;\n}\n" }
+[test.expect]
+cursor = "2:1"
+
+[[test]]
+name = "a file without tests gets some"
+open = "src/lib.rs"
+keys = " ajCassert!(true);<Esc>"
+files = { "Cargo.toml" = "", "src/lib.rs" = "fn a() {}\n" }
+[test.expect]
+text = "fn a() {}\n\n#[cfg(test)]\nmod tests {\n    use super::*;\n\n    #[test]\n    fn it_works() {\n        assert!(true);\n    }\n}\n"
+
+[[test]]
+name = "tests in a file of their own, and back"
+open = "src/shop.rs"
+keys = " aj aj"
+files = { "Cargo.toml" = "", "src/shop.rs" = "fn a() {}\n#[cfg(test)]\nmod tests;\n", "src/shop/tests.rs" = "use super::*;\n" }
+[test.expect]
+file = "src/shop.rs"

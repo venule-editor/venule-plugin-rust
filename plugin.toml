@@ -1,0 +1,68 @@
+name = "venule-rust"
+version = "0.1.0"
+about = "Rust for Venule: colours, rust-analyzer, Clippy and Cargo"
+api = 1
+
+# The only programs main.lua may run.
+programs = ["cargo", "rustc"]
+
+# A project is the nearest folder with one of these.
+root = ["Cargo.toml"]
+
+[[language]]
+name = "rust"
+files = ["*.rs"]
+syntax = "syntax/rust.toml"
+ink = "peach"
+comment = "//"
+
+# In a workspace Cargo.lock is at the top, so all its packages share one server.
+[[server]]
+name = "rust-analyzer"
+program = "rust-analyzer"
+languages = { rust = "rust" }
+root = ["rust-project.json", "Cargo.lock", "Cargo.toml"]
+install = "rustup component add rust-analyzer rust-src"
+
+[[command]]
+title = "Check the project with Clippy"
+name = "check"
+menu = "ak"
+hint = "check with Clippy"
+languages = ["rust"]
+run = "check"
+
+[[command]]
+title = "Cargo command"
+name = "cargo"
+menu = "ac"
+hint = "cargo"
+languages = ["rust"]
+run = "cargo"
+
+[[command]]
+title = "New module"
+name = "module"
+menu = "an"
+hint = "new module"
+languages = ["rust"]
+run = "new_module"
+
+[[command]]
+title = "Jump between code and its tests"
+menu = "aj"
+hint = "code and tests"
+languages = ["rust"]
+run = "code_and_tests"
+
+[[command]]
+title = "Explain an error of the compiler"
+name = "explain"
+menu = "ah"
+hint = "explain error"
+languages = ["rust"]
+run = "explain"
+
+[[setting]]
+name = "check"
+default = "clippy"
